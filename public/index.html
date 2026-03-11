@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Course Registration System - Register, login, and enroll in courses online.">
+  <title>Student Course Registration System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🎓</span>
+      <span class="nav-title">CourseHub</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" id="navHome" class="nav-link active" onclick="showSection('home')">Home</a>
+      <a href="#" id="navCourses" class="nav-link" onclick="showSection('courses')" style="display:none;">Courses</a>
+      <a href="#" id="navEnrollments" class="nav-link" onclick="showSection('enrollments')" style="display:none;">My Enrollments</a>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-user" id="navUser" style="display:none;"></span>
+      <button class="btn btn-outline btn-sm" id="navLogout" style="display:none;" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO / HOME SECTION ===== -->
+  <section class="section hero-section" id="homeSection">
+    <div class="hero-content">
+      <div class="hero-badge">📚 Spring 2026 Registration Open</div>
+      <h1 class="hero-title">Student Course<br><span class="gradient-text">Registration Portal</span></h1>
+      <p class="hero-subtitle">Browse available courses, manage your schedule, and enroll in classes — all in one place. Your academic journey starts here.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" onclick="showSection('login')">Get Started</button>
+        <button class="btn btn-glass btn-lg" onclick="showSection('register')">Create Account</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" id="statCourses">8+</span>
+          <span class="stat-label">Courses</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Instructors</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Students</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card-1">
+        <div class="fc-icon">💻</div>
+        <div class="fc-text">Web Development</div>
+      </div>
+      <div class="floating-card card-2">
+        <div class="fc-icon">🧠</div>
+        <div class="fc-text">Artificial Intelligence</div>
+      </div>
+      <div class="floating-card card-3">
+        <div class="fc-icon">🗄️</div>
+        <div class="fc-text">Database Systems</div>
+      </div>
+      <div class="floating-card card-4">
+        <div class="fc-icon">🔐</div>
+        <div class="fc-text">Computer Networks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGIN SECTION ===== -->
+  <section class="section auth-section" id="loginSection" style="display:none;">
+    <div class="auth-container">
+      <div class="auth-left">
+        <div class="auth-illustration">
+          <div class="auth-icon">🔑</div>
+          <h2>Welcome Back!</h2>
+          <p>Log in to access your courses and manage your enrollments.</p>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass-card">
+          <h2 class="auth-title">Sign In</h2>
+          <p class="auth-desc">Enter your credentials to continue</p>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input type="email" id="loginEmail" class="form-input" placeholder="student@university.edu" required>
+              </div>
+              <span class="form-error" id="loginEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+              </div>
+              <span class="form-error" id="loginPasswordError"></span>
+            </div>
+            <div class="form-error-global" id="loginGlobalError"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-loader" style="display:none;"></span>
+            </button>
+          </form>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showSection('register')">Create one</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTER SECTION ===== -->
+  <section class="section auth-section" id="registerSection" style="display:none;">
+    <div class="auth-container">
+      <div class="auth-left">
+        <div class="auth-illustration">
+          <div class="auth-icon">🎓</div>
+          <h2>Join Us Today!</h2>
+          <p>Create your account and start exploring courses immediately.</p>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-card glass-card">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-desc">Fill in your details to get started</p>
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="regName">Full Name</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="regName" class="form-input" placeholder="John Doe" required minlength="2">
+              </div>
+              <span class="form-error" id="regNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input type="email" id="regEmail" class="form-input" placeholder="student@university.edu" required>
+              </div>
+              <span class="form-error" id="regEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="regPassword" class="form-input" placeholder="Min 6 characters" required minlength="6">
+              </div>
+              <span class="form-error" id="regPasswordError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">Confirm Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="regConfirm" class="form-input" placeholder="Re-enter password" required>
+              </div>
+              <span class="form-error" id="regConfirmError"></span>
+            </div>
+            <div class="form-error-global" id="registerGlobalError"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+              <span class="btn-text">Create Account</span>
+              <span class="btn-loader" style="display:none;"></span>
+            </button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showSection('login')">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COURSES SECTION ===== -->
+  <section class="section" id="coursesSection" style="display:none;">
+    <div class="section-container">
+      <div class="section-header">
+        <h1 class="section-title">Available <span class="gradient-text">Courses</span></h1>
+        <p class="section-subtitle">Browse and enroll in courses for the current semester</p>
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="courseSearch" class="search-input" placeholder="Search courses by name, code, or instructor..." oninput="filterCourses()">
+        </div>
+      </div>
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Courses are rendered dynamically -->
+      </div>
+      <div class="empty-state" id="coursesEmpty" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <h3>No courses found</h3>
+        <p>Try adjusting your search criteria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MY ENROLLMENTS SECTION ===== -->
+  <section class="section" id="enrollmentsSection" style="display:none;">
+    <div class="section-container">
+      <div class="section-header">
+        <h1 class="section-title">My <span class="gradient-text">Enrollments</span></h1>
+        <p class="section-subtitle">Courses you are currently enrolled in</p>
+      </div>
+      <div class="enrollments-table-wrapper" id="enrollmentsTableWrapper" style="display:none;">
+        <table class="data-table" id="enrollmentsTable">
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>Course Title</th>
+              <th>Instructor</th>
+              <th>Credits</th>
+              <th>Schedule</th>
+              <th>Enrolled On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="enrollmentsBody">
+            <!-- Enrollments are rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+      <div class="total-credits" id="totalCredits" style="display:none;">
+        <span>Total Credits: <strong id="creditsCount">0</strong></span>
+      </div>
+      <div class="empty-state" id="enrollmentsEmpty" style="display:none;">
+        <div class="empty-icon">📋</div>
+        <h3>No Enrollments Yet</h3>
+        <p>Browse courses and enroll to see them here.</p>
+        <button class="btn btn-primary" onclick="showSection('courses')">Browse Courses</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 CourseHub — Student Course Registration System</span>
+      <span class="footer-tech">Built with Node.js, Express, MongoDB</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
